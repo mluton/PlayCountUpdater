@@ -8,6 +8,8 @@ Most scripts run `set played count of track to N`. That changes only the local l
 
 When you actually listen to a song, Music records a *play*, and plays do sync. So this script doesn't edit the field. It makes Music register real, completed plays: it mutes Music, starts the track, seeks to the last second, waits until `played count` goes up, and repeats until the track reaches the count you asked for. Each play also updates `played date`, the same as a play you listened to.
 
+Tested on macOS 26.7 with Sync Library on: play counts added this way were still correct after an overnight cloud sync.
+
 Because it adds real plays:
 
 - **It can only raise a count, never lower it.** If a target is below the current count, that track is skipped.
